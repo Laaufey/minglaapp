@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   title: "Linktree",
   description,
   alternates: {
-    canonical: "/links",
+    canonical: "/linktree",
   },
   openGraph: {
     type: "profile",
-    url: `${siteConfig.url}/links`,
+    url: `${siteConfig.url}/linktree`,
     title: `Linktree | ${siteConfig.name}`,
     description,
   },
