@@ -46,7 +46,7 @@ export const linksPageConfig: LinksPageConfig = {
     {
       id: "home",
       label: "Help shape Mingla",
-      href: siteConfig.social.website,
+      href: "https://form.typeform.com/to/Y8aAqNIg",
       description:
         "Tell us what you’d want from Mingla. Help us build an app women will actually love.",
       icon: "cloud",
