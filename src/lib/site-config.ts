@@ -16,7 +16,7 @@ export const siteConfig = {
     github: "https://github.com/mingla",
     instagram: "https://instagram.com/minglaapp",
     website: "https://minglaapp.vercel.app",
-    tiktok: "https://www.tiktok.com/@minglaapp",
+    tiktok: "https://www.tiktok.com/@mingla",
   },
 } as const;
 
