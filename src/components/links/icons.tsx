@@ -12,89 +12,23 @@ const strokeProps = {
 };
 
 /**
- * Shared cloud silhouette (base + three overlapping puffs, all filled)
- * that every link-card pictogram builds on, per the brand-guideline
- * request for "a small custom set of cloud-themed SVG icons... one
- * consistent visual language." Each icon below adds one small,
- * additive accessory mark so the cloud stays legible at 20px while
- * still reading as distinct per link.
+ * The single cloud silhouette used for every link card. Per brand
+ * direction the cards no longer carry per-link iconography — one flat,
+ * solid cloud shape, distinguished only by which brand hue fills it.
  */
-function CloudBase() {
-  return (
-    <>
-      <rect x="4" y="13" width="16" height="6" rx="3" />
-      <circle cx="8.5" cy="12" r="4" />
-      <circle cx="13" cy="8.8" r="5" />
-      <circle cx="17" cy="12.5" r="3.3" />
-    </>
-  );
-}
-
-function Globe(props: IconProps) {
+function Cloud(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <CloudBase />
-      <circle cx="19.2" cy="6" r="1.7" opacity="0.85" />
+      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
     </svg>
   );
 }
 
-function Book(props: IconProps) {
+function Envelope(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <CloudBase />
-      <rect x="16.5" y="4.2" width="3.6" height="2.2" rx="0.6" opacity="0.85" />
-    </svg>
-  );
-}
-
-function LifeBuoy(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <CloudBase />
-      <circle
-        cx="19"
-        cy="6.2"
-        r="1.6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        opacity="0.85"
-      />
-    </svg>
-  );
-}
-
-function Briefcase(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <CloudBase />
-      <path
-        d="M17.3 6.4a1.9 1.9 0 0 1 3.4 0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-    </svg>
-  );
-}
-
-function Sparkle(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <CloudBase />
-      <path d="M19.3 3.8c.18 1.1.62 1.54 1.7 1.7-1.08.16-1.52.6-1.7 1.7-.18-1.1-.62-1.54-1.7-1.7 1.08-.16 1.52-.6 1.7-1.7Z" />
-    </svg>
-  );
-}
-
-function Mail(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <CloudBase />
-      <path d="M17.1 4.3 21 3l-1.5 3.9-1-1.4-1.4-1.2Z" opacity="0.85" />
+    <svg {...strokeProps} {...props}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+      <path d="m4.5 7 7.5 6 7.5-6" />
     </svg>
   );
 }
@@ -103,14 +37,6 @@ function ArrowUpRight(props: IconProps) {
   return (
     <svg {...strokeProps} {...props}>
       <path d="M7 17 17 7M9 7h8v8" />
-    </svg>
-  );
-}
-
-function XLogo(props: IconProps) {
-  return (
-    <svg {...strokeProps} {...props}>
-      <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" />
     </svg>
   );
 }
@@ -126,28 +52,45 @@ function LinkedIn(props: IconProps) {
   );
 }
 
-function GitHub(props: IconProps) {
+function Instagram(props: IconProps) {
   return (
     <svg {...strokeProps} {...props}>
-      <path d="M9 7.5 4.5 12 9 16.5" />
-      <path d="M15 7.5 19.5 12 15 16.5" />
+      <rect x="4" y="4" width="16" height="16" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="16.2" cy="7.8" r="0.6" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function Website(props: IconProps) {
+  return (
+    <svg {...strokeProps} {...props}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M4 12h16" />
+      <path d="M12 4c2.5 2.3 3.8 5 3.8 8s-1.3 5.7-3.8 8c-2.5-2.3-3.8-5-3.8-8s1.3-5.7 3.8-8Z" />
+    </svg>
+  );
+}
+
+function TikTok(props: IconProps) {
+  return (
+    <svg {...strokeProps} {...props}>
+      <path d="M13.5 4v10.6a3.4 3.4 0 1 1-3.4-3.4c.3 0 .6 0 .9.1" />
+      <path d="M13.5 4c.4 2.3 2.1 4 4.4 4.3" />
     </svg>
   );
 }
 
 export const linkIcons = {
-  globe: Globe,
-  book: Book,
-  "life-buoy": LifeBuoy,
-  briefcase: Briefcase,
-  sparkle: Sparkle,
-  mail: Mail,
+  cloud: Cloud,
+  mail: Envelope,
 } as const;
 
 export const socialIcons = {
-  x: XLogo,
   linkedin: LinkedIn,
-  github: GitHub,
+  instagram: Instagram,
+  website: Website,
+  tiktok: TikTok,
 } as const;
 
 export { ArrowUpRight };
@@ -156,16 +99,16 @@ export type LinkIconName = keyof typeof linkIcons;
 export type SocialIconName = keyof typeof socialIcons;
 
 /**
- * Rotates each cloud pictogram's chip through the four official brand
- * hues so the list reads as "one consistent visual language" with
- * "subtle variations appropriate to each link" rather than a flat
- * repeated tile.
+ * Each link card's cloud is coloured by its position in the list (not by
+ * what the link is), cycling through the brand palette: pink, blue,
+ * sandy beige, golden yellow, pink, ...
  */
-export const cloudTint: Record<LinkIconName, "blue" | "pink" | "yellow" | "beige"> = {
-  globe: "blue",
-  book: "beige",
-  "life-buoy": "yellow",
-  briefcase: "beige",
-  sparkle: "pink",
-  mail: "blue",
+export const cloudColorSequence = ["blue", "yellow", "pink", "beige"] as const;
+export type CloudColor = (typeof cloudColorSequence)[number];
+
+export const cloudColorClass: Record<CloudColor, string> = {
+  pink: "text-[var(--cloud-pink)]",
+  blue: "text-[var(--cloud-blue)]",
+  beige: "text-[var(--cloud-beige)]",
+  yellow: "text-[var(--cloud-yellow)]",
 };

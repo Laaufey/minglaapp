@@ -20,7 +20,6 @@ export type SocialLink = {
 type LinksPageConfig = {
   profile: {
     name: string;
-    bio: string;
     avatarSrc: string;
     avatarAlt: string;
   };
@@ -29,78 +28,87 @@ type LinksPageConfig = {
   socialLinks: SocialLink[];
   contactEmail?: string;
 };
-/*
 
-
-
-🎥 Follow us on TikTok
-Follow our journey as we build Mingla
-*/
 export const linksPageConfig: LinksPageConfig = {
   profile: {
     name: siteConfig.name,
-    bio: "The calm, focused workspace for planning and shipping together. Here's everywhere else to find us.",
-    avatarSrc: "/mingla-logo.png",
+    avatarSrc: "/mingla-logo-transparent.png",
     avatarAlt: `${siteConfig.name} logo`,
   },
   featuredLink: {
     id: "start-trial",
     label: "Get early access to Mingla",
-    href: "https://app.mingla.example/signup",
+    href: siteConfig.social.website,
     description: "Join the list and be first to know when we launch.",
-    icon: "sparkle",
+    icon: "cloud",
   },
   primaryLinks: [
     {
       id: "home",
       label: "Help shape Mingla",
-      href: "/",
+      href: siteConfig.social.website,
       description:
         "Tell us what you’d want from Mingla. Help us build an app women will actually love.",
-      icon: "globe",
+      icon: "cloud",
+    },
+    {
+      id: "instagram-card",
+      label: "Follow us on Instagram",
+      description: "Follow our journey building Mingla and get the inside scoop on what's coming.",
+      href: siteConfig.social.instagram,
+      icon: "cloud",
     },
     {
       id: "blog",
       label: "Follow us on TikTok",
       description: "Follow our journey as we build Mingla",
-      href: "https://blog.mingla.example",
-      icon: "book",
+      href: siteConfig.social.tiktok,
+      icon: "cloud",
     },
-    {
-      id: "help",
-      label: "Help center",
-      href: "https://help.mingla.example",
-      description: "Guides, FAQs, and support",
-      icon: "life-buoy",
-    },
-    {
-      id: "careers",
-      label: "Careers",
-      href: "https://mingla.example/careers",
-      description: "Join the team building Mingla",
-      badge: "Hiring",
-      icon: "briefcase",
-    },
+    // Help center — hidden until the help site is live.
+    // {
+    //   id: "help",
+    //   label: "Help center",
+    //   href: "https://help.mingla.example",
+    //   description: "Guides, FAQs, and support",
+    //   icon: "cloud",
+    // },
+    // Careers — hidden until we have open roles to link to.
+    // {
+    //   id: "careers",
+    //   label: "Careers",
+    //   href: "https://mingla.example/careers",
+    //   description: "Join the team building Mingla",
+    //   badge: "Hiring",
+    //   icon: "cloud",
+    // },
   ],
   socialLinks: [
+    // LinkedIn — hidden until we have a live company page to link to.
+    // {
+    //   id: "linkedin",
+    //   label: "LinkedIn",
+    //   href: siteConfig.social.linkedin,
+    //   icon: "linkedin",
+    // },
     {
-      id: "x",
-      label: "X (Twitter)",
-      href: siteConfig.social.twitter,
-      icon: "x",
+      id: "instagram",
+      label: "Instagram",
+      href: siteConfig.social.instagram,
+      icon: "instagram",
     },
     {
-      id: "linkedin",
-      label: "LinkedIn",
-      href: siteConfig.social.linkedin,
-      icon: "linkedin",
+      id: "tiktok",
+      label: "TikTok",
+      href: siteConfig.social.tiktok,
+      icon: "tiktok",
     },
     {
-      id: "github",
-      label: "GitHub",
-      href: siteConfig.social.github,
-      icon: "github",
+      id: "website",
+      label: "Website",
+      href: siteConfig.social.website,
+      icon: "website",
     },
   ],
-  contactEmail: "hello@mingla.example",
+  contactEmail: "hello.mingla@gmail.com",
 };

@@ -1,17 +1,16 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes } from "react";
-import { ArrowUpRight, cloudTint, linkIcons, type LinkIconName } from "@/components/links/icons";
+import {
+  ArrowUpRight,
+  cloudColorClass,
+  linkIcons,
+  type CloudColor,
+  type LinkIconName,
+} from "@/components/links/icons";
 
 function isExternalHref(href: string) {
   return /^https?:\/\//i.test(href);
 }
-
-const chipTintClass: Record<"blue" | "pink" | "yellow" | "beige", string> = {
-  blue: "bg-[var(--cloud-blue)]/25",
-  pink: "bg-[var(--cloud-pink)]/25",
-  yellow: "bg-[var(--cloud-yellow)]/30",
-  beige: "bg-[var(--cloud-beige)]/50",
-};
 
 type LinkCardProps = {
   href: string;
@@ -19,7 +18,7 @@ type LinkCardProps = {
   description?: string;
   badge?: string;
   icon?: LinkIconName;
-  featured?: boolean;
+  cloudColor: CloudColor;
 };
 
 export function LinkCard({
@@ -28,35 +27,27 @@ export function LinkCard({
   description,
   badge,
   icon,
-  featured = false,
+  cloudColor,
 }: LinkCardProps) {
   const Icon = icon ? linkIcons[icon] : undefined;
   const external = isExternalHref(href);
 
   const className = [
-    "group flex w-full min-h-16 items-center gap-4 rounded-2xl border px-4 py-3.5 text-left",
-    "transition-[color,background-color,border-color,box-shadow,transform] duration-150",
-    "shadow-[0_1px_2px_rgba(43,36,32,0.05)]",
-    "hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_rgba(168,54,86,0.45)]",
-    "active:translate-y-0 active:scale-[0.98] active:shadow-[0_1px_2px_rgba(43,36,32,0.05)]",
+    "group flex w-full min-h-[4.5rem] items-center gap-4 rounded-3xl bg-surface px-5 py-4 text-left sm:gap-5 sm:px-6 sm:py-5 lg:px-7",
+    "shadow-[0_1px_3px_rgba(43,36,32,0.04)]",
+    "transition-[transform,box-shadow] duration-150",
+    "hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-16px_rgba(43,36,32,0.18)]",
+    "active:translate-y-0 active:scale-[0.99]",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong",
-    featured
-      ? "border-accent-strong/40 bg-accent-soft/50 hover:border-accent-strong/60"
-      : "border-border bg-surface hover:border-accent/40",
   ].join(" ");
 
   const inner = (
     <>
       {Icon && (
-        <span
+        <Icon
           aria-hidden="true"
-          className={[
-            "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-accent-strong",
-            icon ? chipTintClass[cloudTint[icon]] : "",
-          ].join(" ")}
-        >
-          <Icon className="h-5 w-5" />
-        </span>
+          className={["h-8 w-8 shrink-0 sm:h-9 sm:w-9", cloudColorClass[cloudColor]].join(" ")}
+        />
       )}
 
       <span className="min-w-0 flex-1">
@@ -79,7 +70,7 @@ export function LinkCard({
 
       <ArrowUpRight
         aria-hidden="true"
-        className="h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        className="h-4 w-4 shrink-0 text-accent transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
     </>
   );

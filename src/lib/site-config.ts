@@ -14,6 +14,9 @@ export const siteConfig = {
     twitter: "https://twitter.com/mingla",
     linkedin: "https://linkedin.com/company/mingla",
     github: "https://github.com/mingla",
+    instagram: "https://instagram.com/minglaapp",
+    website: "https://minglaapp.vercel.app",
+    tiktok: "https://www.tiktok.com/@minglaapp",
   },
 } as const;
 

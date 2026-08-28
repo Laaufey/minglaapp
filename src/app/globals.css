@@ -92,8 +92,8 @@ summary::-webkit-details-marker {
   --ink: #2b2420;
   --ink-soft: #5c5147;
   --muted: #786b5d;
-  --surface: #fbf7f0; /* card background: warm off-white */
-  --surface-alt: #ffffff; /* page background: pure white */
+  --surface: #ffffff; /* card background: pure white */
+  --surface-alt: #fbf7f0; /* page background: warm cream */
   --border-color: #e7dcc7;
 
   /* --accent is the official brand pink, used for tints/fills/backgrounds
@@ -103,10 +103,10 @@ summary::-webkit-details-marker {
   --accent-strong: #a83656;
   --accent-soft: #fbe3e8;
 
-  /* Full official brand palette, used sparingly for icon-chip tints,
-     badges, and interaction states only — not for large fills. */
+  /* Full official brand palette, used for the link-card cloud icons
+     (cycled by card position) and other small accents. */
   --cloud-blue: #9acde7;
   --cloud-pink: #f1849e;
   --cloud-yellow: #efb664;
-  --cloud-beige: #ede4d6;
+  --cloud-beige: #d9cbb7;
 }
