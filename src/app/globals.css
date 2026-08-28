@@ -75,3 +75,38 @@ summary::-webkit-details-marker {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Mingla brand theme for /links only. Scoped to `.links-theme` so it
+ * overrides the shared semantic tokens (--ink, --accent, etc.) for that
+ * subtree without touching :root — the landing page is unaffected.
+ * Source: docs/BRAND_ GUIDELINES.pdf ("Brand Showcase" — colours + fonts).
+ *
+ * Deliberately light-only: /links always reads as a light page, even
+ * when the OS is in dark mode, per explicit design direction. color-scheme
+ * pins native browser chrome (scrollbars, form controls) to light too.
+ */
+.links-theme {
+  color-scheme: light;
+
+  --ink: #2b2420;
+  --ink-soft: #5c5147;
+  --muted: #786b5d;
+  --surface: #fbf7f0; /* card background: warm off-white */
+  --surface-alt: #ffffff; /* page background: pure white */
+  --border-color: #e7dcc7;
+
+  /* --accent is the official brand pink, used for tints/fills/backgrounds
+     only — at this lightness it fails text contrast, so any text, icon
+     stroke, or focus ring uses --accent-strong instead. */
+  --accent: #f1849e; /* brand warm pink */
+  --accent-strong: #a83656;
+  --accent-soft: #fbe3e8;
+
+  /* Full official brand palette, used sparingly for icon-chip tints,
+     badges, and interaction states only — not for large fills. */
+  --cloud-blue: #9acde7;
+  --cloud-pink: #f1849e;
+  --cloud-yellow: #efb664;
+  --cloud-beige: #ede4d6;
+}

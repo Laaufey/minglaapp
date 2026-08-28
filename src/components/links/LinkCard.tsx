@@ -1,10 +1,17 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes } from "react";
-import { ArrowUpRight, linkIcons, type LinkIconName } from "@/components/links/icons";
+import { ArrowUpRight, cloudTint, linkIcons, type LinkIconName } from "@/components/links/icons";
 
 function isExternalHref(href: string) {
   return /^https?:\/\//i.test(href);
 }
+
+const chipTintClass: Record<"blue" | "pink" | "yellow" | "beige", string> = {
+  blue: "bg-[var(--cloud-blue)]/25",
+  pink: "bg-[var(--cloud-pink)]/25",
+  yellow: "bg-[var(--cloud-yellow)]/30",
+  beige: "bg-[var(--cloud-beige)]/50",
+};
 
 type LinkCardProps = {
   href: string;
@@ -27,12 +34,15 @@ export function LinkCard({
   const external = isExternalHref(href);
 
   const className = [
-    "group flex w-full min-h-16 items-center gap-4 rounded-xl border px-4 py-3.5 text-left transition-colors duration-150",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-    "active:scale-[0.98]",
+    "group flex w-full min-h-16 items-center gap-4 rounded-2xl border px-4 py-3.5 text-left",
+    "transition-[color,background-color,border-color,box-shadow,transform] duration-150",
+    "shadow-[0_1px_2px_rgba(43,36,32,0.05)]",
+    "hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_rgba(168,54,86,0.45)]",
+    "active:translate-y-0 active:scale-[0.98] active:shadow-[0_1px_2px_rgba(43,36,32,0.05)]",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong",
     featured
-      ? "border-accent/30 bg-accent-soft hover:border-accent/50"
-      : "border-border bg-surface hover:border-accent/40 hover:bg-surface-alt",
+      ? "border-accent-strong/40 bg-accent-soft/50 hover:border-accent-strong/60"
+      : "border-border bg-surface hover:border-accent/40",
   ].join(" ");
 
   const inner = (
@@ -41,10 +51,8 @@ export function LinkCard({
         <span
           aria-hidden="true"
           className={[
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
-            featured
-              ? "bg-surface text-accent-strong"
-              : "bg-accent-soft text-accent-strong",
+            "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-accent-strong",
+            icon ? chipTintClass[cloudTint[icon]] : "",
           ].join(" ")}
         >
           <Icon className="h-5 w-5" />
@@ -63,7 +71,7 @@ export function LinkCard({
           )}
         </span>
         {description && (
-          <span className="mt-0.5 block truncate text-xs text-muted">
+          <span className="mt-0.5 line-clamp-2 text-xs text-ink-soft">
             {description}
           </span>
         )}

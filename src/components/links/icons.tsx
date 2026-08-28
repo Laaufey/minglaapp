@@ -11,40 +11,72 @@ const strokeProps = {
   strokeLinejoin: "round" as const,
 };
 
+/**
+ * Shared cloud silhouette (base + three overlapping puffs, all filled)
+ * that every link-card pictogram builds on, per the brand-guideline
+ * request for "a small custom set of cloud-themed SVG icons... one
+ * consistent visual language." Each icon below adds one small,
+ * additive accessory mark so the cloud stays legible at 20px while
+ * still reading as distinct per link.
+ */
+function CloudBase() {
+  return (
+    <>
+      <rect x="4" y="13" width="16" height="6" rx="3" />
+      <circle cx="8.5" cy="12" r="4" />
+      <circle cx="13" cy="8.8" r="5" />
+      <circle cx="17" cy="12.5" r="3.3" />
+    </>
+  );
+}
+
 function Globe(props: IconProps) {
   return (
-    <svg {...strokeProps} {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M3.5 12h17M12 3.5c2.2 2.4 2.2 14.6 0 17M12 3.5c-2.2 2.4-2.2 14.6 0 17" />
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <CloudBase />
+      <circle cx="19.2" cy="6" r="1.7" opacity="0.85" />
     </svg>
   );
 }
 
 function Book(props: IconProps) {
   return (
-    <svg {...strokeProps} {...props}>
-      <path d="M4 6.2A2.2 2.2 0 0 1 6.2 4H12v16H6.2A2.2 2.2 0 0 1 4 17.8V6.2Z" />
-      <path d="M20 6.2A2.2 2.2 0 0 0 17.8 4H12v16h5.8a2.2 2.2 0 0 0 2.2-2.2V6.2Z" />
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <CloudBase />
+      <rect x="16.5" y="4.2" width="3.6" height="2.2" rx="0.6" opacity="0.85" />
     </svg>
   );
 }
 
 function LifeBuoy(props: IconProps) {
   return (
-    <svg {...strokeProps} {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <circle cx="12" cy="12" r="3.25" />
-      <path d="m6.3 6.3 3.15 3.15M17.7 6.3l-3.15 3.15M6.3 17.7l3.15-3.15M17.7 17.7l-3.15-3.15" />
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <CloudBase />
+      <circle
+        cx="19"
+        cy="6.2"
+        r="1.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        opacity="0.85"
+      />
     </svg>
   );
 }
 
 function Briefcase(props: IconProps) {
   return (
-    <svg {...strokeProps} {...props}>
-      <rect x="3.25" y="7" width="17.5" height="12" rx="2" />
-      <path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7" />
-      <path d="M3.25 12.5h17.5" />
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <CloudBase />
+      <path
+        d="M17.3 6.4a1.9 1.9 0 0 1 3.4 0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
     </svg>
   );
 }
@@ -52,16 +84,17 @@ function Briefcase(props: IconProps) {
 function Sparkle(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M12 3.5c.4 3.1 1 4.7 2.05 5.85 1.1 1.1 2.7 1.7 5.9 2.1-3.2.4-4.8 1-5.9 2.1-1.05 1.15-1.65 2.75-2.05 5.85-.4-3.1-1-4.7-2.05-5.85-1.1-1.1-2.7-1.7-5.9-2.1 3.2-.4 4.8-1 5.9-2.1C11 8.2 11.6 6.6 12 3.5Z" />
+      <CloudBase />
+      <path d="M19.3 3.8c.18 1.1.62 1.54 1.7 1.7-1.08.16-1.52.6-1.7 1.7-.18-1.1-.62-1.54-1.7-1.7 1.08-.16 1.52-.6 1.7-1.7Z" />
     </svg>
   );
 }
 
 function Mail(props: IconProps) {
   return (
-    <svg {...strokeProps} {...props}>
-      <rect x="3.25" y="5.5" width="17.5" height="13" rx="2" />
-      <path d="m3.75 7 8.25 5.5L20.25 7" />
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <CloudBase />
+      <path d="M17.1 4.3 21 3l-1.5 3.9-1-1.4-1.4-1.2Z" opacity="0.85" />
     </svg>
   );
 }
@@ -121,3 +154,18 @@ export { ArrowUpRight };
 
 export type LinkIconName = keyof typeof linkIcons;
 export type SocialIconName = keyof typeof socialIcons;
+
+/**
+ * Rotates each cloud pictogram's chip through the four official brand
+ * hues so the list reads as "one consistent visual language" with
+ * "subtle variations appropriate to each link" rather than a flat
+ * repeated tile.
+ */
+export const cloudTint: Record<LinkIconName, "blue" | "pink" | "yellow" | "beige"> = {
+  globe: "blue",
+  book: "beige",
+  "life-buoy": "yellow",
+  briefcase: "beige",
+  sparkle: "pink",
+  mail: "blue",
+};

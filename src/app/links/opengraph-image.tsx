@@ -16,8 +16,8 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0f172a",
-          color: "#f8fafc",
+          background: "#2b2420",
+          color: "#f6efe4",
           fontFamily: "sans-serif",
         }}
       >
@@ -26,21 +26,20 @@ export default function Image() {
             width: 96,
             height: 96,
             borderRadius: 48,
-            background: "#0b1120",
+            background: "#241e17",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
           <div style={{ display: "flex", gap: 8 }}>
-            <div style={{ width: 12, height: 44, borderRadius: 6, background: "#2dd4bf" }} />
+            <div style={{ width: 12, height: 44, borderRadius: 6, background: "#f1849e" }} />
             <div
               style={{
                 width: 12,
                 height: 44,
                 borderRadius: 6,
-                background: "#2dd4bf",
-                opacity: 0.55,
+                background: "#9acde7",
               }}
             />
           </div>
@@ -48,7 +47,7 @@ export default function Image() {
         <div style={{ marginTop: 32, fontSize: 44, fontWeight: 600 }}>
           {siteConfig.name}
         </div>
-        <div style={{ marginTop: 12, fontSize: 26, color: "#94a3b8" }}>
+        <div style={{ marginTop: 12, fontSize: 26, color: "#d6c9b8" }}>
           All our links, in one place
         </div>
       </div>

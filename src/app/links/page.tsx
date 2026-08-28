@@ -35,7 +35,7 @@ export default function LinksPage() {
   const MailIcon = linkIcons.mail;
 
   return (
-    <div className="flex min-h-screen flex-col items-center bg-surface px-6 py-14">
+    <div className="links-theme flex min-h-screen flex-col items-center bg-surface-alt px-6 py-14">
       <main id="main" className="flex w-full max-w-sm flex-1 flex-col items-center">
         <ProfileHeader
           name={profile.name}
@@ -78,9 +78,9 @@ export default function LinksPage() {
         {contactEmail && (
           <a
             href={`mailto:${contactEmail}`}
-            className="mt-8 inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-8 inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong"
           >
-            <MailIcon className="h-4 w-4" aria-hidden="true" />
+            <MailIcon className="h-5 w-5" aria-hidden="true" />
             {contactEmail}
           </a>
         )}
