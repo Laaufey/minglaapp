@@ -28,19 +28,12 @@
   --color-accent-soft: var(--accent-soft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #f8fafc;
-    --ink-soft: #cbd5e1;
-    --muted: #94a3b8;
-    --surface: #0b1120;
-    --surface-alt: #0f172a;
-    --border-color: #1e293b;
-    --accent: #2dd4bf;
-    --accent-strong: #5eead4;
-    --accent-soft: #113a35;
-  }
-}
+/*
+ * No dark-mode override: the landing page is a single, fixed warm-editorial
+ * design (per brand guidelines) with no dark variant, so --ink/--surface/etc.
+ * stay their light values regardless of OS colour-scheme. /linktree is
+ * unaffected either way — it already pins its own palette via .links-theme.
+ */
 
 html {
   scroll-padding-top: 5.5rem;
@@ -53,7 +46,8 @@ html {
 }
 
 body {
-  background: var(--color-surface);
+  /* Warm white, per brand guidelines — fixed, not theme-dependent. */
+  background: #faf8f4;
   color: var(--color-ink);
 }
 
@@ -62,6 +56,35 @@ summary {
 }
 
 summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hero slideshow crossfade: the incoming photo fades in over the outgoing
+   one with a very subtle scale-down, never a slide or zoom. Global
+   reduced-motion rule above already collapses this to near-instant. */
+@keyframes hero-crossfade {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-crossfade {
+  animation: hero-crossfade 1300ms ease-out both;
+}
+
+/* Hides scrollbars on the mobile scrapbook's horizontally swipeable row —
+   it still scrolls normally via touch/trackpad, just without a visible bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 

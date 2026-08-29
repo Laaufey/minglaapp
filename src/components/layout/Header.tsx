@@ -1,87 +1,46 @@
+"use client";
+
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
+import { useWaitlistModal } from "@/components/waitlist/WaitlistModalContext";
 
+// Brand font (Helvetica World, per brand guidelines) for headings and UI
+// labels — not loadable via next/font (commercial), so we fall back to the
+// closest available system faces.
+const headingFont = "[font-family:'Helvetica_Neue',Helvetica,Arial,sans-serif]";
+
+// Overlays directly on the hero photograph, so it's transparent with white
+// text rather than an opaque, persistently-sticky site bar. Nav links are
+// removed for now — just the logo and the waitlist CTA.
 export function Header() {
+  const { open } = useWaitlistModal();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-surface/80 backdrop-blur-md">
+    <header className="relative z-20">
       <Container className="flex h-16 items-center justify-between md:h-20">
         <a
           href="#top"
-          className="flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          <span
-            aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 rounded-sm bg-accent"
+          <Image
+            src="/mingla-logo-white-transparent.png"
+            alt={siteConfig.name}
+            width={845}
+            height={265}
+            priority
+            className="h-6 w-auto sm:h-7"
           />
-          {siteConfig.name}
         </a>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-8 md:flex"
+        <Button
+          variant="blue"
+          onClick={open}
+          className={`${headingFont} px-4 py-2 text-xs sm:px-5 sm:py-2 sm:text-sm`}
         >
-          {siteConfig.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-md text-sm font-medium text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden md:block">
-          <Button href="#get-started" className="px-5 py-2.5">
-            Start free trial
-          </Button>
-        </div>
-
-        <details className="group relative md:hidden">
-          <summary
-            aria-label="Toggle menu"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              className="h-5 w-5 group-open:hidden"
-            >
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              className="hidden h-5 w-5 group-open:block"
-            >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </summary>
-
-          <nav
-            aria-label="Mobile"
-            className="absolute right-0 top-full mt-2 flex w-56 flex-col gap-1 rounded-lg border border-border bg-surface p-3 shadow-lg"
-          >
-            {siteConfig.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </details>
+          Join waitlist
+        </Button>
       </Container>
     </header>
   );

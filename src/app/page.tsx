@@ -1,21 +1,21 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Benefits } from "@/components/sections/Benefits";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { Scrapbook } from "@/components/sections/Scrapbook";
+import { WaitlistModal } from "@/components/waitlist/WaitlistModal";
+import { WaitlistModalProvider } from "@/components/waitlist/WaitlistModalContext";
+import { getHeroPhotos } from "@/lib/hero-photos";
+import { getScrapbookPhotos } from "@/lib/scrapbook-photos";
 
 export default function Home() {
+  const heroPhotos = getHeroPhotos();
+  const scrapbookPhotos = getScrapbookPhotos();
+
   return (
-    <>
-      <Header />
+    <WaitlistModalProvider>
       <main id="main" className="flex-1">
-        <Hero />
-        <Benefits />
-        <Testimonials />
-        <FinalCta />
+        <Hero photos={heroPhotos} />
+        <Scrapbook photos={scrapbookPhotos} />
       </main>
-      <Footer />
-    </>
+      <WaitlistModal />
+    </WaitlistModalProvider>
   );
 }
