@@ -77,6 +77,37 @@ summary::-webkit-details-marker {
   animation: hero-crossfade 1300ms ease-out both;
 }
 
+/* Waitlist modal entrance: a gentle fade with a small upward settle for the
+   panel, and a plain fade for the backdrop. Global reduced-motion rule above
+   already collapses both to near-instant. */
+@keyframes modal-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-panel-enter {
+  animation: modal-panel-enter 240ms ease-out both;
+}
+
+.animate-modal-backdrop-enter {
+  animation: modal-backdrop-enter 200ms ease-out both;
+}
+
 /* Hides scrollbars on the mobile scrapbook's horizontally swipeable row —
    it still scrolls normally via touch/trackpad, just without a visible bar. */
 .no-scrollbar {

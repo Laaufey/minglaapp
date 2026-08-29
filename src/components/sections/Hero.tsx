@@ -46,7 +46,7 @@ function AppStoreBadge({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className={`${headingFont} inline-flex items-center gap-2.5 rounded-lg bg-black px-4 py-2.5 text-white transition-transform duration-150 hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+      className={`${headingFont} inline-flex w-44 items-center justify-center gap-2.5 rounded-lg bg-black px-4 py-2.5 text-white transition-transform duration-150 hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9acde7]`}
     >
       <AppleMark className="h-6 w-6 shrink-0" aria-hidden="true" />
       <span className="flex flex-col items-start leading-none">
@@ -324,7 +324,7 @@ export function Hero({ photos }: { photos: HeroPhoto[] }) {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <AppStoreBadge onClick={open} />
-            <Button variant="blue" onClick={open} className={`${headingFont} px-6 py-3`}>
+            <Button variant="blue" onClick={open} className={`${headingFont} w-44 px-6 py-3`}>
               Join the waitlist
             </Button>
           </div>

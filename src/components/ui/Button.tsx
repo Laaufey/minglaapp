@@ -9,7 +9,7 @@ const variants: Record<ButtonVariant, string> = {
   primary: "bg-ink text-surface hover:bg-accent-strong",
   secondary:
     "bg-transparent text-ink ring-1 ring-inset ring-border hover:bg-surface-alt",
-  blue: "bg-[#9acde7] text-ink hover:brightness-95 hover:-translate-y-px active:translate-y-0",
+  blue: "bg-[#9acde7] text-white hover:brightness-95 hover:-translate-y-px active:translate-y-0",
 };
 
 export function buttonClasses(variant: ButtonVariant = "primary", className = "") {
