@@ -33,16 +33,27 @@ export async function joinWaitlist(formData: FormData): Promise<WaitlistResult> 
     return { status: "error", message: "Enter a valid email address." };
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
+  // Trimmed defensively — a stray trailing newline or space from a
+  // copy-paste into the Vercel dashboard is a common, hard-to-spot way for
+  // an otherwise-correct key/URL to fail authentication.
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY?.trim();
 
   if (!supabaseUrl || !supabaseSecretKey) {
-    console.error("Missing SUPABASE_URL or SUPABASE_SECRET_KEY environment variables");
+    console.error("Waitlist: missing required environment variables", {
+      hasSupabaseUrl: Boolean(supabaseUrl),
+      hasSupabaseSecretKey: Boolean(supabaseSecretKey),
+    });
     return { status: "error", message: GENERIC_ERROR_MESSAGE };
   }
 
   const supabase = createClient(supabaseUrl, supabaseSecretKey, {
-    auth: { persistSession: false },
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+    db: { schema: "public" },
   });
 
   const { data: existing, error: lookupError } = await supabase
@@ -52,7 +63,12 @@ export async function joinWaitlist(formData: FormData): Promise<WaitlistResult> 
     .maybeSingle();
 
   if (lookupError) {
-    console.error("Waitlist lookup failed", lookupError);
+    console.error("Waitlist: lookup query failed", {
+      message: lookupError.message,
+      code: lookupError.code,
+      details: lookupError.details,
+      hint: lookupError.hint,
+    });
     return { status: "error", message: GENERIC_ERROR_MESSAGE };
   }
 
@@ -70,7 +86,12 @@ export async function joinWaitlist(formData: FormData): Promise<WaitlistResult> 
     if (insertError.code === "23505") {
       return { status: "duplicate" };
     }
-    console.error("Waitlist insert failed", insertError);
+    console.error("Waitlist: insert failed", {
+      message: insertError.message,
+      code: insertError.code,
+      details: insertError.details,
+      hint: insertError.hint,
+    });
     return { status: "error", message: GENERIC_ERROR_MESSAGE };
   }
 
