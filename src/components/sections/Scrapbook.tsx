@@ -2,18 +2,9 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import { Cormorant_Garamond, Caveat } from "next/font/google";
 import { Container } from "@/components/ui/Container";
+import { Quote } from "@/components/ui/Quote";
 import type { ScrapbookPhoto } from "@/lib/scrapbook-photos";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
-});
-// The one place a handwritten face appears, per brand direction — the
-// photo captions only. Everything else stays Helvetica or Cormorant.
-const caveat = Caveat({ subsets: ["latin"], weight: ["600"], display: "swap" });
 
 function Cloud(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -21,29 +12,6 @@ function Cloud(props: React.SVGProps<SVGSVGElement>) {
       <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
     </svg>
   );
-}
-
-// Deterministic pseudo-random in [0, 1), seeded by a string — so a given
-// photo always gets the same "random" scatter values on both the server
-// render and the client (no hydration mismatch), and any photo dropped
-// into /public/imgs later gets its own stable-but-varied placement too.
-function seededRandom(seed: string) {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return ((h >>> 0) % 100000) / 100000;
-}
-
-type CardLayout = { rotate: number; lift: number; z: number };
-
-function getCardLayout(id: string): CardLayout {
-  return {
-    rotate: (seededRandom(`${id}:rotate`) - 0.5) * 14, // -7deg .. 7deg
-    lift: (seededRandom(`${id}:lift`) - 0.5) * 56, // -28px .. 28px
-    z: Math.round(seededRandom(`${id}:z`) * 100),
-  };
 }
 
 const SLIDE_DISTANCE = 70; // px the whole row slides up into place
@@ -54,7 +22,9 @@ const AUTOPLAY_SPEED = 0.7; // px per frame once settled
 export function Scrapbook({ photos }: { photos: ScrapbookPhoto[] }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const dragState = useRef<{ startX: number; startScrollLeft: number } | null>(null);
+  const dragState = useRef<{ startX: number; startScrollLeft: number } | null>(
+    null,
+  );
   const settledRef = useRef(false);
   const hoverPausedRef = useRef(false);
 
@@ -188,14 +158,18 @@ export function Scrapbook({ photos }: { photos: ScrapbookPhoto[] }) {
 
     function onPointerDown(event: PointerEvent) {
       if (event.pointerType === "touch") return;
-      dragState.current = { startX: event.clientX, startScrollLeft: track!.scrollLeft };
+      dragState.current = {
+        startX: event.clientX,
+        startScrollLeft: track!.scrollLeft,
+      };
       track!.setPointerCapture(event.pointerId);
       track!.classList.add("cursor-grabbing");
     }
     function onPointerMove(event: PointerEvent) {
       if (!dragState.current) return;
       track!.scrollLeft =
-        dragState.current.startScrollLeft - (event.clientX - dragState.current.startX);
+        dragState.current.startScrollLeft -
+        (event.clientX - dragState.current.startX);
     }
     function onPointerUp(event: PointerEvent) {
       dragState.current = null;
@@ -223,21 +197,8 @@ export function Scrapbook({ photos }: { photos: ScrapbookPhoto[] }) {
   return (
     <section
       id="scrapbook"
-      aria-labelledby="scrapbook-heading"
       className="relative bg-[#faf8f4] pb-10 pt-8 sm:pb-12 sm:pt-10"
     >
-      <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="scrapbook-heading"
-            className={`${cormorant.className} text-4xl font-medium tracking-tight text-[#0f172a] sm:text-5xl`}
-          >
-            The plans you keep
-            <br className="hidden sm:block" /> thinking about.
-          </h2>
-        </div>
-      </Container>
-
       {/* Full-bleed, swipeable, endlessly auto-scrolling carousel. Slides
           up into place as the section is scrolled into view (reversible),
           then rolls itself gently to the left once settled — drag/hover
@@ -245,59 +206,35 @@ export function Scrapbook({ photos }: { photos: ScrapbookPhoto[] }) {
       <div ref={stageRef} className="relative">
         <ul
           ref={trackRef}
-          className="no-scrollbar mt-0 flex w-full cursor-grab touch-pan-x list-none items-center gap-0 overflow-x-auto px-4 py-24 select-none sm:mt-2 sm:px-6 sm:py-28"
+          className="no-scrollbar mt-0 flex w-full cursor-grab touch-pan-x list-none items-center gap-4 overflow-x-auto px-4 py-12 select-none sm:mt-2 sm:gap-5 sm:px-6 sm:py-14"
           style={{ transform: `translateY(${SLIDE_DISTANCE}px)` }}
         >
-          {loopPhotos.map((photo, i) => {
-            const layout = getCardLayout(photo.id);
-            return (
-              <li
-                key={`${photo.id}-${i}`}
-                className={i === 0 ? "shrink-0" : "shrink-0 -ml-8 sm:-ml-12"}
-              >
-                <div
-                  className="group relative z-(--card-z,1) w-[clamp(230px,26vw,340px)] hover:z-50"
-                  style={
-                    {
-                      transform: `translateY(${layout.lift}px) rotate(${layout.rotate}deg)`,
-                      "--card-z": layout.z,
-                      "--hover-rot": `${-layout.rotate}deg`,
-                    } as React.CSSProperties
-                  }
-                >
-                  <figure className="relative rounded-xs bg-white p-2 pb-7 shadow-[0_14px_30px_-16px_rgba(15,23,42,0.35)] transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:rotate-(--hover-rot) group-hover:shadow-[0_22px_40px_-14px_rgba(15,23,42,0.4)]">
-                    <div className="relative aspect-4/5 w-full overflow-hidden bg-[#ede4d6]">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        draggable={false}
-                        sizes="(min-width: 640px) 340px, 60vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    {photo.label && (
-                      <figcaption
-                        className={`${caveat.className} absolute inset-x-0 bottom-1 text-center text-xl text-[#9acde7]`}
-                      >
-                        {photo.label}
-                      </figcaption>
-                    )}
-                  </figure>
-                </div>
-              </li>
-            );
-          })}
+          {loopPhotos.map((photo, i) => (
+            <li key={`${photo.id}-${i}`} className="shrink-0">
+              <div className="relative aspect-square w-[clamp(160px,22vw,260px)] overflow-hidden rounded-2xl bg-[#ede4d6] shadow-[0_10px_24px_-16px_rgba(15,23,42,0.3)]">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  draggable={false}
+                  sizes="(min-width: 640px) 260px, 45vw"
+                  className="object-cover"
+                />
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
 
       <Container>
-        <p
-          className={`${cormorant.className} mx-auto mt-2 max-w-xl text-center text-xl text-[#334155] sm:mt-4 sm:text-2xl`}
+        <Quote
+          size="sm"
+          color="text-[#334155]"
+          className="mx-auto mt-2 max-w-xl sm:mt-4"
         >
-          Go somewhere new. Try something different. Find someone who wants
-          to say yes.
-        </p>
+          For the places you want to go, the things you want to try, and the
+          people you’re yet to meet.
+        </Quote>
         <div className="mt-5 flex justify-center">
           <Cloud className="h-8 w-8" aria-hidden="true" />
         </div>

@@ -161,7 +161,9 @@ function WaitlistDialog() {
         </button>
 
         <div className="relative">
-          <p className={`${headingFont} text-sm font-bold tracking-tight text-[#2b2420]`}>
+          <p
+            className={`${headingFont} text-sm font-bold tracking-tight text-[#2b2420]`}
+          >
             Mingla.
           </p>
 
@@ -171,9 +173,14 @@ function WaitlistDialog() {
                 id={headingId}
                 className={`${cormorant.className} text-4xl font-medium tracking-tight text-[#2b2420]`}
               >
-                {status === "duplicate" ? "You’re already on the list." : "You’re on the list."}
+                {status === "duplicate"
+                  ? "You’re already on the list."
+                  : "You’re on the list."}
               </h2>
-              <p id={descriptionId} className={`${headingFont} mt-3 text-base text-[#5c5147]`}>
+              <p
+                id={descriptionId}
+                className={`${headingFont} mt-3 text-base text-[#5c5147]`}
+              >
                 {status === "duplicate"
                   ? "We already have your email. We’ll be in touch when Mingla is ready."
                   : "We’ll be in touch when your next experience is ready."}
@@ -192,13 +199,19 @@ function WaitlistDialog() {
                 id={headingId}
                 className={`${cormorant.className} pr-8 pt-8 text-4xl font-medium tracking-tight text-[#2b2420]`}
               >
-                Come with us.
+                Come along.
               </h2>
-              <p id={descriptionId} className={`${headingFont} mt-3 text-base text-[#5c5147]`}>
-                Join the early access list and be among the first to experience Mingla.
+              <p
+                id={descriptionId}
+                className={`${headingFont} mt-3 text-base text-[#5c5147]`}
+              >
+                Join the early access list and be part of what’s next.{" "}
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+              <form
+                onSubmit={handleSubmit}
+                className="mt-6 flex flex-col gap-4"
+              >
                 {/* Honeypot — hidden from sighted and screen-reader users alike,
                     but still present in the DOM for bots that fill every field
                     blindly. A real visitor will never populate this. */}
@@ -230,7 +243,11 @@ function WaitlistDialog() {
                     className={`${headingFont} w-full border-0 border-b border-[#e7dcc7] bg-transparent px-0 py-2 text-base text-[#2b2420] placeholder:text-[#786b5d] focus:border-b-2 focus:border-[#9acde7] focus:outline-none`}
                   />
                   {status === "error" && errorMessage && (
-                    <p id={errorId} role="alert" className="mt-2 text-xs text-red-600">
+                    <p
+                      id={errorId}
+                      role="alert"
+                      className="mt-2 text-xs text-red-600"
+                    >
                       {errorMessage}
                     </p>
                   )}
@@ -275,7 +292,9 @@ function WaitlistDialog() {
                 </Button>
               </form>
 
-              <p className={`${cormorant.className} mt-4 text-sm italic text-[#786b5d]`}>
+              <p
+                className={`${cormorant.className} mt-4 text-sm italic text-[#786b5d]`}
+              >
                 No spam. Only launch news and early invitations.
               </p>
             </>

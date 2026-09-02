@@ -17,7 +17,7 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const HEADLINE = "You don’t need to know someone to do something together.";
+const HEADLINE = "Meet someone. Discover something. Create a connection.";
 
 // Desktop staggered dual-panel slideshow timing: both panels cycle on an
 // 8s beat, but the left panel's first change happens early at 4s (half a
@@ -219,7 +219,8 @@ function SlidePanel({
   }, [index, photos]);
 
   const effectivePreloadIndex =
-    preloadIndex ?? (photos.length > 1 ? (index + 1) % photos.length : undefined);
+    preloadIndex ??
+    (photos.length > 1 ? (index + 1) % photos.length : undefined);
   const preloadPhoto =
     typeof effectivePreloadIndex === "number" && effectivePreloadIndex !== index
       ? photos[effectivePreloadIndex]
@@ -258,7 +259,10 @@ function SlidePanel({
 export function Hero({ photos }: { photos: HeroPhoto[] }) {
   const { open } = useWaitlistModal();
   const reducedMotion = usePrefersReducedMotion();
-  const { leftIndex, rightIndex, pendingIndex } = useDesktopSlideshow(photos, reducedMotion);
+  const { leftIndex, rightIndex, pendingIndex } = useDesktopSlideshow(
+    photos,
+    reducedMotion,
+  );
   const mobileIndex = useMobileSlideshow(photos, reducedMotion);
 
   return (
@@ -290,7 +294,12 @@ export function Hero({ photos }: { photos: HeroPhoto[] }) {
             </div>
 
             <div className="absolute inset-0 lg:hidden">
-              <SlidePanel photos={photos} index={mobileIndex} sizes="100vw" priority />
+              <SlidePanel
+                photos={photos}
+                index={mobileIndex}
+                sizes="100vw"
+                priority
+              />
             </div>
           </>
         )}
@@ -324,7 +333,11 @@ export function Hero({ photos }: { photos: HeroPhoto[] }) {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <AppStoreBadge onClick={open} />
-            <Button variant="blue" onClick={open} className={`${headingFont} w-44 px-6 py-3`}>
+            <Button
+              variant="blue"
+              onClick={open}
+              className={`${headingFont} w-44 px-6 py-3`}
+            >
               Join the waitlist
             </Button>
           </div>
